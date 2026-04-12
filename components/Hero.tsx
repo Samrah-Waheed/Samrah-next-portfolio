@@ -1,8 +1,17 @@
-import { FaLocationArrow } from "react-icons/fa6";
+import {FaLocationArrow} from "react-icons/fa6";
 
 import MagicButton from "./MagicButton";
-import { Spotlight } from "./ui/Spotlight";
-import { TextGenerateEffect } from "./ui/TextGenerateEffect";
+import dynamic from "next/dynamic";
+
+const Spotlight = dynamic(
+  () => import("./ui/Spotlight").then((mod) => mod.Spotlight),
+  {ssr: false},
+);
+
+const TextGenerateEffect = dynamic(
+  () => import("./ui/TextGenerateEffect").then((mod) => mod.TextGenerateEffect),
+  {ssr: false},
+);
 
 const Hero = () => {
   return (

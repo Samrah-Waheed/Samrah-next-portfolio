@@ -1,7 +1,7 @@
 "use client";
-import { cn } from "@/lib/utils";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import React, { useMemo, useRef } from "react";
+import {cn} from "@/lib/utils";
+import {Canvas, useFrame, useThree} from "@react-three/fiber";
+import React, {useMemo, useRef} from "react";
 import * as THREE from "three";
 
 export const CanvasRevealEffect = ({
@@ -191,11 +191,11 @@ const ShaderMaterial = ({
   maxFps?: number;
   uniforms: Uniforms;
 }) => {
-  const { size } = useThree();
+  const {size} = useThree();
   const ref = useRef<THREE.Mesh>();
   let lastFrameTime = 0;
 
-  useFrame(({ clock }) => {
+  useFrame(({clock}) => {
     if (!ref.current) return;
     const timestamp = clock.getElapsedTime();
     if (timestamp - lastFrameTime < 1 / maxFps) {
@@ -216,7 +216,7 @@ const ShaderMaterial = ({
 
       switch (uniform.type) {
         case "uniform1f":
-          preparedUniforms[uniformName] = { value: uniform.value, type: "1f" };
+          preparedUniforms[uniformName] = {value: uniform.value, type: "1f"};
           break;
         case "uniform3f":
           preparedUniforms[uniformName] = {
@@ -225,12 +225,12 @@ const ShaderMaterial = ({
           };
           break;
         case "uniform1fv":
-          preparedUniforms[uniformName] = { value: uniform.value, type: "1fv" };
+          preparedUniforms[uniformName] = {value: uniform.value, type: "1fv"};
           break;
         case "uniform3fv":
           preparedUniforms[uniformName] = {
             value: uniform.value.map((v: number[]) =>
-              new THREE.Vector3().fromArray(v)
+              new THREE.Vector3().fromArray(v),
             ),
             type: "3fv",
           };
@@ -247,7 +247,7 @@ const ShaderMaterial = ({
       }
     }
 
-    preparedUniforms["u_time"] = { value: 0, type: "1f" };
+    preparedUniforms["u_time"] = {value: 0, type: "1f"};
     preparedUniforms["u_resolution"] = {
       value: new THREE.Vector2(size.width * 2, size.height * 2),
     }; // Initialize u_resolution
@@ -289,7 +289,7 @@ const ShaderMaterial = ({
   );
 };
 
-const Shader: React.FC<ShaderProps> = ({ source, uniforms, maxFps = 60 }) => {
+const Shader: React.FC<ShaderProps> = ({source, uniforms, maxFps = 60}) => {
   return (
     <Canvas className="absolute inset-0  h-full w-full">
       <ShaderMaterial source={source} uniforms={uniforms} maxFps={maxFps} />

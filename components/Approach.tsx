@@ -1,7 +1,11 @@
 import React from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import {AnimatePresence, motion} from "framer-motion";
+import dynamic from "next/dynamic";
 
-import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
+const CanvasRevealEffect = dynamic(
+  () => import("./ui/CanvasRevealEffect").then((m) => m.CanvasRevealEffect),
+  {ssr: false},
+);
 
 const Approach = () => {
   return (
@@ -104,8 +108,8 @@ const Card = ({
       <AnimatePresence>
         {hovered && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{opacity: 0}}
+            animate={{opacity: 1}}
             className="h-full w-full absolute inset-0"
           >
             {children}
@@ -135,7 +139,7 @@ const Card = ({
           className="text-sm opacity-0 group-hover/canvas-card:opacity-100
          relative z-10 mt-4 group-hover/canvas-card:text-white text-center
          group-hover/canvas-card:-translate-y-2 transition duration-200"
-          style={{ color: "#E4ECFF" }}
+          style={{color: "#E4ECFF"}}
         >
           {des}
         </p>
@@ -144,7 +148,7 @@ const Card = ({
   );
 };
 // add order prop for the Phase number change
-const AceternityIcon = ({ order }: { order: string }) => {
+const AceternityIcon = ({order}: {order: string}) => {
   return (
     <div>
       {/* this btn is from https://ui.aceternity.com/components/tailwindcss-buttons border magic */}
@@ -185,7 +189,7 @@ const AceternityIcon = ({ order }: { order: string }) => {
   );
 };
 
-export const Icon = ({ className, ...rest }: any) => {
+export const Icon = ({className, ...rest}: any) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
